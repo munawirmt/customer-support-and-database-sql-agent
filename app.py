@@ -1,3 +1,4 @@
+import spaces
 import gradio as gr
 from pathlib import Path
 from src.agents.graph import agent_app, rag
@@ -14,6 +15,7 @@ def upload_files(files):
     rag.reload_docs()
     return f"✅ Loaded {len(files)} document(s) into RAG Knowledge Base!"
 
+@spaces.GPU
 def chat_fn(message, history):
     output = agent_app.invoke({"user_query": message})
     answer = output["final_answer"]
@@ -27,7 +29,7 @@ def chat_fn(message, history):
     debug_text += f"**Retrieved Policy (RAG):**\n> {policy}"
     return answer + debug_text
 
-with gr.Blocks(title="Enterprise SQL & RAG AI Agent", theme=gr.themes.Soft()) as demo:
+with gr.Blocks(title="Enterprise SQL & RAG AI Agent") as demo:
     gr.Markdown("# 🤖 Enterprise Customer Support, SQL & Multi-Doc RAG AI Agent")
     with gr.Row():
         with gr.Column(scale=1):
@@ -47,4 +49,4 @@ with gr.Blocks(title="Enterprise SQL & RAG AI Agent", theme=gr.themes.Soft()) as
             )
 
 if __name__ == "__main__":
-    demo.launch()
+    demo.launch(server_name="0.0.0.0", server_port=7860, theme=gr.themes.Soft())

@@ -1,0 +1,12 @@
+services:
+  enterprise-ai-agent:
+    build: .
+    container_name: enterprise-sql-rag-agent
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    volumes:
+      - ./docs:/app/docs
+      - ./data:/app/data
+    restart: unless-stopped
